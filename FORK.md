@@ -4,6 +4,11 @@ This fork is based on the upstream `v1.46.0` tag, commit
 `d179bf9d2d51104236a342b90c2841df66e4ba5b`. The maintenance branch is
 `agentconnect-1.46`; `master` retains the upstream history.
 
+The `agentconnect-next` branch carries the same changes on the upstream `master`
+head, commit `0beffcf80755c64d5ad7a5dd430e212ebc6a798a`, for deployments that need
+upstream fixes merged after `v1.46.0` and not yet released. It is replaced by a
+maintenance branch on the next upstream release.
+
 ## Sign-in behavior
 
 When automatic account linking finds a user by their verified primary email,
