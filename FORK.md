@@ -25,6 +25,18 @@ register submission with no verification record, a username, or a verification
 code is refused with `auth.forbidden`. Tenants that enable a sign-up identifier
 are unchanged.
 
+## Upstream fixes ahead of a release
+
+The `agentconnect-1.46-sso-fixes` branch adds two upstream `master` commits that
+are not in `v1.46.0`. Both are code-only, with no schema alteration:
+
+- `9b4106d57`: enterprise SSO links to an existing account by email only when the
+  email domain belongs to the connector.
+- `c5399e3d5`: a SAML SSO identity is bound to the connector that linked it.
+
+Drop them when the maintenance branch moves to an upstream release that contains
+them.
+
 ## Build and verification
 
 The Dockerfile builds the checked-out fork source and its lockfile. There is no
