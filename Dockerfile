@@ -4,6 +4,8 @@
 FROM node:26-alpine AS builder
 WORKDIR /etc/logto
 ENV CI=true
+ENV GOMAXPROCS=2
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
 # No need for Docker build
 ENV PUPPETEER_SKIP_DOWNLOAD=true
@@ -29,13 +31,14 @@ ENV APPLICATIONINSIGHTS_CONNECTION_STRING=${applicationinsights_connection_strin
 ARG logto_oss_survey_endpoint=
 ENV LOGTO_OSS_SURVEY_ENDPOINT=${logto_oss_survey_endpoint}
 
-RUN pnpm -r build
+RUN pnpm -r --workspace-concurrency=1 build
 
 ### Add official connectors ###
 ARG additional_connector_args
 ENV ADDITIONAL_CONNECTOR_ARGS=${additional_connector_args}
 RUN pnpm cli connector link $ADDITIONAL_CONNECTOR_ARGS -p .
 
+FROM builder AS production
 ### Prune dependencies for production ###
 # Since pnpm 10, use `--prod` to skip devDependencies.
 # Keep prune + production install in one layer to avoid extra transient disk usage.
@@ -64,7 +67,7 @@ ARG private_key_rotation_grace_period=0
 # Default to empty so external survey relaying stays opt-in for controlled builds/environments.
 ENV LOGTO_OSS_SURVEY_ENDPOINT=${logto_oss_survey_endpoint}
 ENV PRIVATE_KEY_ROTATION_GRACE_PERIOD=${private_key_rotation_grace_period}
-COPY --from=builder /etc/logto .
+COPY --from=production /etc/logto .
 RUN mkdir -p /etc/logto/packages/cli/alteration-scripts && chmod g+w /etc/logto/packages/cli/alteration-scripts
 EXPOSE 3001
 ENTRYPOINT ["npm", "run"]

@@ -2,7 +2,7 @@
   "tags": [
     {
       "name": "Interaction",
-      "description": "Legacy endpoints for managing and processing end-user interactions, superseded by the Experience endpoints and frozen with no new rules or behavior changes."
+      "description": "Legacy endpoints for end-user interactions. When the Pre-register action is enabled, legacy registration, including SSO registration, returns 422 action.registration_denied. Use the Experience API to register users."
     }
   ]
 }
